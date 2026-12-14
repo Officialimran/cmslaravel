@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@source '../js/admin';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+    }
+
+    .form-label {
+        @apply mb-1 block text-sm font-medium text-slate-700;
+    }
+
+    .form-control {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100;
+    }
+
+    .form-control-error {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/20;
+    }
+
+    .form-error {
+        @apply mt-1 text-xs text-rose-600;
+    }
+
+    .table-th {
+        @apply px-4 py-3 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
+    }
+
+    .table-td {
+        @apply px-4 py-3 text-sm text-slate-700;
+    }
+
+    /* Typography for rich text (editor content and rendered post bodies). */
+    .rich-content {
+        @apply text-[0.95rem] leading-7 text-slate-800;
+
+        & > * + * {
+            @apply mt-3;
+        }
+
+        & h2 {
+            @apply mt-6 text-xl font-semibold text-slate-900;
+        }
+
+        & h3 {
+            @apply mt-5 text-lg font-semibold text-slate-900;
+        }
+
+        & h4 {
+            @apply mt-4 text-base font-semibold text-slate-900;
+        }
+
+        & a {
+            @apply text-indigo-600 underline underline-offset-2;
+        }
+
+        & ul {
+            @apply list-disc pl-6;
+        }
+
+        & ol {
+            @apply list-decimal pl-6;
+        }
+
+        & li > p {
+            @apply m-0;
+        }
+
+        & blockquote {
+            @apply border-l-4 border-slate-300 pl-4 text-slate-600 italic;
+        }
+
+        & code {
+            @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-sm;
+        }
+
+        & pre {
+            @apply overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-100;
+
+            & code {
+                @apply bg-transparent p-0 text-inherit;
+            }
+        }
+
+        & hr {
+            @apply my-6 border-slate-200;
+        }
+
+        & img {
+            @apply my-4 h-auto max-w-full rounded-lg;
+
+            &.ProseMirror-selectednode {
+                @apply ring-2 ring-indigo-500;
+            }
+        }
+
+        & p.is-editor-empty:first-child::before {
+            @apply pointer-events-none float-left h-0 text-slate-400;
+            content: attr(data-placeholder);
+        }
+    }
+}
