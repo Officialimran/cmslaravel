@@ -62,10 +62,10 @@ enum AdminPermission: string
     case ServicesUpdate = 'services.update';
     case ServicesDelete = 'services.delete';
 
-    case PagesView = 'pages.view';
-    case PagesCreate = 'pages.create';
-    case PagesUpdate = 'pages.update';
-    case PagesDelete = 'pages.delete';
+    case TemplatesView = 'templates.view';
+    case TemplatesCreate = 'templates.create';
+    case TemplatesUpdate = 'templates.update';
+    case TemplatesDelete = 'templates.delete';
 
     case WidgetTypesView = 'widget-types.view';
     case WidgetTypesCreate = 'widget-types.create';

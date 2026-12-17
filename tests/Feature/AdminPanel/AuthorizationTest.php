@@ -47,9 +47,8 @@ class AuthorizationTest extends TestCase
                 ->where('navigation.0.items.0.label', 'Dashboard')
                 ->where('navigation.0.items.0.active', true)
                 ->where('navigation.1.heading', 'Content')
-                ->where('navigation.1.items.0.label', 'Pages')
-                ->where('navigation.1.items.1.label', 'Posts')
-                ->where('navigation.1.items.2.label', 'Categories')
+                ->where('navigation.1.items.0.label', 'Posts')
+                ->where('navigation.1.items.1.label', 'Categories')
                 ->missing('navigation.2')
                 ->where('auth.roles', ['Editor'])
                 ->where('auth.is_super_admin', false));
@@ -61,13 +60,28 @@ class AuthorizationTest extends TestCase
             ->get('/admin/service-categories')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->where('navigation.1.items.4.label', 'Blog Categories')
-                ->where('navigation.1.items.5.label', 'Services')
-                ->where('navigation.1.items.5.href', route('admin.services.index'))
-                ->where('navigation.1.items.5.active', false)
-                ->where('navigation.1.items.6.label', 'Service Categories')
-                ->where('navigation.1.items.6.href', route('admin.service-categories.index'))
-                ->where('navigation.1.items.6.active', true));
+                ->where('navigation.1.items.3.label', 'Blog Categories')
+                ->where('navigation.1.items.4.label', 'Services')
+                ->where('navigation.1.items.4.href', route('admin.services.index'))
+                ->where('navigation.1.items.4.active', false)
+                ->where('navigation.1.items.5.label', 'Service Categories')
+                ->where('navigation.1.items.5.href', route('admin.service-categories.index'))
+                ->where('navigation.1.items.5.active', true));
+    }
+
+    public function test_content_navigation_starts_with_widget_types_and_has_no_pages_or_widget_library(): void
+    {
+        $this->actingAs($this->createAdmin(AdminRole::Manager), Admin::WEB_GUARD)
+            ->get('/admin/posts')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('navigation.1.heading', 'Content')
+                ->where('navigation.1.items.0.label', 'Widgets')
+                ->where('navigation.1.items.1.label', 'Posts')
+                ->where('navigation.1.items.1.active', true));
+
+        $this->get('/admin/pages')->assertNotFound();
+        $this->get('/admin/widgets')->assertNotFound();
     }
 
     public function test_super_admin_sees_every_navigation_section(): void

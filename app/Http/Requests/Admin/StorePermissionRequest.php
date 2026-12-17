@@ -32,7 +32,7 @@ class StorePermissionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.regex' => 'Permission names must use the "module.action" format, e.g. "pages.view".',
+            'name.regex' => 'Permission names must use the "module.action" format, e.g. "posts.view".',
         ];
     }
 }

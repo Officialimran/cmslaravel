@@ -209,8 +209,8 @@ class BlogPanelTest extends TestCase
             ->get('/admin/blogs')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->where('navigation.1.items.3.label', 'Blogs')
-                ->where('navigation.1.items.3.active', true)
-                ->where('navigation.1.items.4.label', 'Blog Categories'));
+                ->where('navigation.1.items.2.label', 'Blogs')
+                ->where('navigation.1.items.2.active', true)
+                ->where('navigation.1.items.3.label', 'Blog Categories'));
     }
 }

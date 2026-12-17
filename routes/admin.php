@@ -21,7 +21,6 @@ use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\MenuLocationController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OrderController;
-use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\PaymentMethodController;
 use App\Http\Controllers\Admin\PermissionController;
@@ -43,6 +42,7 @@ use App\Http\Controllers\Admin\StockMovementController;
 use App\Http\Controllers\Admin\StockTransferController;
 use App\Http\Controllers\Admin\StoreSettingController;
 use App\Http\Controllers\Admin\TaxController;
+use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WarehouseController;
 use App\Http\Controllers\Admin\WidgetTypeController;
@@ -123,7 +123,7 @@ Route::prefix('admin')->name('admin.')->middleware(HandleInertiaRequests::class)
         $permissionResource('services', ServiceController::class, ['index', 'create', 'store', 'edit', 'update', 'destroy']);
         $permissionResource('service-categories', ServiceCategoryController::class, ['index', 'create', 'store', 'edit', 'update', 'destroy']);
 
-        $permissionResource('pages', PageController::class, ['index', 'create', 'store', 'edit', 'update', 'destroy']);
+        $permissionResource('templates', TemplateController::class, ['index', 'create', 'store', 'edit', 'update', 'destroy']);
 
         // eCommerce catalog.
         Route::get('products/search', [ProductController::class, 'search'])->middleware($can('products.view'))->name('products.search');

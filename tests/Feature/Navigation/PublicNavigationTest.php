@@ -146,42 +146,4 @@ class PublicNavigationTest extends TestCase
 
         $this->getJson('/api/v1/navigation/header')->assertJsonPath('data.items.0.label', 'Added later');
     }
-
-    public function test_website_renders_header_and_footer_menus_with_nested_and_mega_items(): void
-    {
-        $header = Menu::factory()->assignedTo('header')->create(['name' => 'Main menu']);
-        $products = MenuItem::factory()->for($header)->heading()->mega(2)->create(['label' => 'Products', 'position' => 0]);
-        $column = MenuItem::factory()->childOf($products)->heading()->create(['label' => 'Hardware column']);
-        MenuItem::factory()->childOf($column)->create(['label' => 'Laptops', 'url' => '/laptops', 'description' => 'Thin and light']);
-        MenuItem::factory()->for($header)->create(['label' => 'Start page', 'url' => '/', 'position' => 1]);
-        MenuItem::factory()->for($header)->create(['label' => 'Phone only', 'url' => '/app', 'visibility' => 'mobile', 'position' => 2]);
-
-        $footer = Menu::factory()->assignedTo('footer')->create();
-        MenuItem::factory()->for($footer)->create(['label' => 'Imprint', 'url' => 'https://example.com/imprint', 'target' => '_blank']);
-
-        $this->withoutVite()
-            ->view('welcome')
-            ->assertSeeInOrder(['aria-label="Main menu"', 'Products', 'style="--mega-columns: 2"', 'Hardware column', 'Laptops', 'Thin and light', 'Start page'], false)
-            ->assertSee('<a href="/" aria-current="page"', false)
-            ->assertSee('aria-label="Main menu (mobile)"', false)
-            ->assertSee('Phone only')
-            ->assertSee('href="https://example.com/imprint" target="_blank" rel="noopener noreferrer"', false);
-    }
-
-    public function test_website_escapes_menu_content(): void
-    {
-        $menu = Menu::factory()->assignedTo('header')->create();
-        MenuItem::factory()->for($menu)->create(['label' => '<script>alert("label")</script>', 'badge' => '<b>hot</b>']);
-
-        $this->withoutVite()
-            ->view('welcome')
-            ->assertDontSee('<script>alert("label")</script>', false)
-            ->assertDontSee('<b>hot</b>', false)
-            ->assertSee('<script>alert("label")</script>');
-    }
-
-    public function test_website_renders_without_any_menus(): void
-    {
-        $this->withoutVite()->view('welcome')->assertSee(config('app.name'));
-    }
 }

@@ -31,8 +31,8 @@ class MediaLibraryPanelTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Media/Index')
-                ->where('navigation.1.items.7.label', 'Media Library')
-                ->where('navigation.1.items.7.active', true));
+                ->where('navigation.1.items.6.label', 'Media Library')
+                ->where('navigation.1.items.6.active', true));
     }
 
     public function test_guest_is_redirected_to_the_login_page(): void

@@ -21,7 +21,6 @@ use App\Http\Controllers\Api\V1\Admin\MediaFileController;
 use App\Http\Controllers\Api\V1\Admin\MediaFolderController;
 use App\Http\Controllers\Api\V1\Admin\MenuController;
 use App\Http\Controllers\Api\V1\Admin\OrderController;
-use App\Http\Controllers\Api\V1\Admin\PageController;
 use App\Http\Controllers\Api\V1\Admin\PaymentController;
 use App\Http\Controllers\Api\V1\Admin\PermissionController;
 use App\Http\Controllers\Api\V1\Admin\PostController;
@@ -37,6 +36,7 @@ use App\Http\Controllers\Api\V1\Admin\ShipmentController;
 use App\Http\Controllers\Api\V1\Admin\SiteOptionController;
 use App\Http\Controllers\Api\V1\Admin\StockMovementController;
 use App\Http\Controllers\Api\V1\Admin\StockTransferController;
+use App\Http\Controllers\Api\V1\Admin\TemplateController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Http\Controllers\Api\V1\Admin\WarehouseController;
 use App\Http\Controllers\Api\V1\Admin\WidgetTypeController;
@@ -44,13 +44,13 @@ use App\Http\Controllers\Api\V1\PublicBlogCategoryController;
 use App\Http\Controllers\Api\V1\PublicBlogController;
 use App\Http\Controllers\Api\V1\PublicBrandController;
 use App\Http\Controllers\Api\V1\PublicNavigationController;
-use App\Http\Controllers\Api\V1\PublicPageController;
 use App\Http\Controllers\Api\V1\PublicPostController;
 use App\Http\Controllers\Api\V1\PublicProductCategoryController;
 use App\Http\Controllers\Api\V1\PublicProductController;
 use App\Http\Controllers\Api\V1\PublicServiceCategoryController;
 use App\Http\Controllers\Api\V1\PublicServiceController;
 use App\Http\Controllers\Api\V1\PublicSiteOptionController;
+use App\Http\Controllers\Api\V1\PublicTemplateController;
 use App\Http\Controllers\Api\V1\PublicWidgetTypeController;
 use App\Http\Controllers\Api\V1\ShopCartController;
 use App\Http\Controllers\Api\V1\ShopCheckoutController;
@@ -109,8 +109,8 @@ Route::prefix('v1')->name('api.v1.')->group(function () use ($can, $permissionRe
     Route::get('services', [PublicServiceController::class, 'index'])->name('public.services.index');
     Route::get('services/{slug}', [PublicServiceController::class, 'show'])->name('public.services.show');
 
-    Route::get('pages', [PublicPageController::class, 'index'])->name('public.pages.index');
-    Route::get('pages/{slug}', [PublicPageController::class, 'show'])->name('public.pages.show');
+    Route::get('templates', [PublicTemplateController::class, 'index'])->name('public.templates.index');
+    Route::get('templates/{slug}', [PublicTemplateController::class, 'show'])->name('public.templates.show');
 
     Route::get('widget-types', [PublicWidgetTypeController::class, 'index'])->name('public.widget-types.index');
     Route::get('widget-types/{key}', [PublicWidgetTypeController::class, 'show'])->name('public.widget-types.show');
@@ -183,7 +183,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () use ($can, $permissionRe
             $permissionResource('blogs', BlogController::class);
             $permissionResource('service-categories', ServiceCategoryController::class);
             $permissionResource('services', ServiceController::class);
-            $permissionResource('pages', PageController::class);
+            $permissionResource('templates', TemplateController::class);
 
             Route::post('products/bulk', [ProductController::class, 'bulk'])
                 ->middleware(PermissionMiddleware::using(['products.update', 'products.delete'], 'admin'))

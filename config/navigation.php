@@ -8,11 +8,11 @@ return [
     |--------------------------------------------------------------------------
     |
     | Places on the website where a menu can be displayed. Menus are built in
-    | the admin panel and assigned to a location there; templates only ever
-    | ask for a location (e.g. <x-navigation location="header" />), so
-    | swapping or restructuring a menu never requires a code change.
+    | the admin panel and assigned to a location there; frontends only ever
+    | ask for a location (GET /api/v1/navigation/{location}), so swapping or
+    | restructuring a menu never requires a code change.
     |
-    | Add a location here when a new template area needs its own menu.
+    | Add a location here when a new frontend area needs its own menu.
     |
     */
 

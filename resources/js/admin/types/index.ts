@@ -146,6 +146,17 @@ export interface ServiceCategory {
     updated_at: string;
 }
 
+/** A content template. `status` is a boolean column: true = Active, false = Inactive. */
+export interface Template {
+    id: number;
+    name: string;
+    slug: string;
+    description: string | null;
+    status: boolean;
+    created_at: string;
+    updated_at: string;
+}
+
 export type BlogStatus = 'active' | 'inactive';
 
 export interface BlogCategory {
@@ -178,20 +189,6 @@ export interface Blog {
     categories?: { id: number; name: string; slug: string }[];
     /** The blog's widgets, in order (loaded on the edit form and single-blog endpoints). */
     widgets?: Widget[];
-    author?: { id: number; name: string } | null;
-    created_at: string;
-    updated_at: string;
-}
-
-export type PageStatus = 'active' | 'inactive';
-
-export interface Page {
-    id: number;
-    title: string;
-    slug: string;
-    excerpt: string | null;
-    status: PageStatus;
-    published_at: string | null;
     author?: { id: number; name: string } | null;
     created_at: string;
     updated_at: string;

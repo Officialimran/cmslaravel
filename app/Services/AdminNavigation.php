@@ -29,7 +29,6 @@ class AdminNavigation
         [
             'heading' => 'Content',
             'items' => [
-                ['label' => 'Pages', 'route' => 'admin.pages.index', 'active' => 'admin.pages.*', 'icon' => 'layout', 'permission' => AdminPermission::PagesView],
                 ['label' => 'Widgets', 'route' => 'admin.widget-types.index', 'active' => 'admin.widget-types.*', 'icon' => 'squares', 'permission' => AdminPermission::WidgetTypesView],
                 ['label' => 'Posts', 'route' => 'admin.posts.index', 'active' => 'admin.posts.*', 'icon' => 'document', 'permission' => AdminPermission::PostsView],
                 ['label' => 'Categories', 'route' => 'admin.categories.index', 'active' => 'admin.categories.*', 'icon' => 'folder', 'permission' => AdminPermission::CategoriesView],
@@ -38,6 +37,7 @@ class AdminNavigation
                 ['label' => 'Services', 'route' => 'admin.services.index', 'active' => 'admin.services.*', 'icon' => 'grid', 'permission' => AdminPermission::ServicesView],
                 ['label' => 'Service Categories', 'route' => 'admin.service-categories.index', 'active' => 'admin.service-categories.*', 'icon' => 'list', 'permission' => AdminPermission::ServiceCategoriesView],
                 ['label' => 'Media Library', 'route' => 'admin.media.index', 'active' => 'admin.media.index', 'icon' => 'photo', 'permission' => AdminPermission::MediaView],
+                ['label' => 'Templates', 'route' => 'admin.templates.index', 'active' => 'admin.templates.*', 'icon' => 'layout', 'permission' => AdminPermission::TemplatesView],
             ],
         ],
         [
